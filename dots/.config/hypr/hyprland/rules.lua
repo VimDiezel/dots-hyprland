@@ -1,10 +1,72 @@
 -- ######## Window rules ########
 
+-- ######## Tags ########
+
+-- stylua: ignore start
+-- Browser tags
+hl.window_rule({ match = { class = "^([Ff]irefox|org.mozilla.firefox|[Ff]irefox-esr|[Ff]irefox-bin)$"},     tag = "+browser" })
+hl.window_rule({ match = { class = "^([Tt]horium-browser|[Cc]achy-browser)$"},                              tag = "+browser" })
+hl.window_rule({ match = { class = "^(zen-alpha|zen)$"},                                                    tag = "+browser" })
+
+-- Terminal tags
+hl.window_rule({ match = { class = "^(org.wezfurlong.wezterm|Alacritty|kitty|kitty-dropterm)$"},            tag = "+terminal" })
+
+-- Terminal workspace tags
+hl.window_rule({ match = { class = "^(WezTerm\\(P\\)|WezTerm\\(T\\))$"},                                    tag = "+terminalworkspaces" })
+hl.window_rule({ match = { tag = "terminalworkspaces"},                                                     no_blur = true })
+
+-- Spotify tags
+hl.window_rule({ match = { class = "^([Ss]potify)$"},                                                       tag = "+spotify" })
+
+-- Project tags
+hl.window_rule({ match = { class = "^(codium|codium-url-handler|VSCodium)$"},                               tag = "+projects" })
+hl.window_rule({ match = { class = "^(VSCode|code-url-handler)$"},                                          tag = "+projects" })
+hl.window_rule({ match = { class = "^(jetbrains-.+)$"},                                                     tag = "+projects" })
+
+-- IM tags
+hl.window_rule({ match = { class = "^([Dd]iscord|[Ww]ebCord|[Vv]esktop|[Ee]quibop)$"},                      tag = "+im" })
+hl.window_rule({ match = { class = "^([Ww]hatsapp-for-linux)$"},                                            tag = "+im" })
+hl.window_rule({ match = { class = "^(org.telegram.desktop|io.github.tdesktop_x64.TDesktop)$"},             tag = "+im" })
+
+-- File-manager tags
+hl.window_rule({ match = { class = "^([Tt]hunar|org.gnome.Nautilus|[Pp]cmanfm-qt)$"},                       tag = "+file-manager" })
+hl.window_rule({ match = { class = "^(org.kde.dolphin)$"},                                                  tag = "+file-manager" })
+
+-- Multimedia-video tags
+hl.window_rule({ match = { class = "^([Mm]pv|vlc|com.stremio.stremio)$"},                                   tag = "+multimedia_video" })
+
+-- Games
+hl.window_rule({ match = { class = "^(steam)$"},                                                            tag = "+games" })
+
+-- ######## Workspace assignment ########
+
+hl.window_rule({ match = { tag = "browser"},                                                                workspace = "1" })
+-- hl.window_rule({ match = { tag = "terminal"},                                                            workspace = "2" })
+hl.window_rule({ match = { tag = "terminalworkspaces"},                                                     workspace = "2" })
+hl.window_rule({ match = { tag = "projects"},                                                               workspace = "3" })
+hl.window_rule({ match = { tag = "im"},                                                                     workspace = "4" })
+hl.window_rule({ match = { tag = "file-manager"},                                                           workspace = "5" })
+hl.window_rule({ match = { tag = "multimedia_video"},                                                       workspace = "6" })
+hl.window_rule({ match = { tag = "games"},                                                                  workspace = "7" })
+
+-- ######## Opacity ########
+
+-- hl.window_rule({ match = { tag = "browser"},                                                             opacity = {0.9, 0.7} })
+hl.window_rule({ match = { tag = "terminal"},                                                               opacity = {0.9, 0.8} })
+hl.window_rule({ match = { tag = "projects"},                                                               opacity = {0.9, 0.8} })
+hl.window_rule({ match = { tag = "spotify"},                                                                opacity = {0.8, 0.8} })
+hl.window_rule({ match = { tag = "im"},                                                                     opacity = {0.9, 0.86} })
+hl.window_rule({ match = { tag = "file-manager"},                                                           opacity = {0.9, 0.8} })
+hl.window_rule({ match = { tag = "multimedia_video"},                                                       opacity = {0.94, 0.86} })
+
+-- Picture-in-Picture opacity
+hl.window_rule({ match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$"},                      opacity = {0.95, 0.75} })
+
 -- Disable blur for xwayland context menus
-hl.window_rule({match = {class = "^()$", title = "^()$" },                   no_blur = true })
+hl.window_rule({ match = { class = "^()$", title = "^()$" }, no_blur = true })
 
 -- Disable blur for every window
-hl.window_rule({match = {class = ".*" }, no_blur = true })
+hl.window_rule({ match = { class = ".*" }, no_blur = true })
 
 -- Floating
 hl.window_rule({match = {title = "^(Open File)(.*)$" },                      center = true})
@@ -52,11 +114,11 @@ hl.window_rule({match = {class = "^(Zotero)$" },                             siz
 
 -- Move
 -- kde-material-you-colors spawns a window when changing dark/light theme. This is to make sure it doesn't interfere at all.
-hl.window_rule({match = {class = "^(plasma-changeicons)$" }, float = true})
-hl.window_rule({match = {class = "^(plasma-changeicons)$" }, no_initial_focus = true})
-hl.window_rule({match = {class = "^(plasma-changeicons)$" }, move = {999999, 999999}})
+hl.window_rule({ match = { class = "^(plasma-changeicons)$" }, float = true })
+hl.window_rule({ match = { class = "^(plasma-changeicons)$" }, no_initial_focus = true })
+hl.window_rule({ match = { class = "^(plasma-changeicons)$" }, move = { 999999, 999999 } })
 -- stupid dolphin copy
-hl.window_rule({match = {title = "^(Copying — Dolphin)$" }, move = {40, 80}})
+hl.window_rule({ match = { title = "^(Copying — Dolphin)$" }, move = { 40, 80 } })
 
 -- Tiling
 -- Ignore app maximize requests so restored window states do not override tiling.
@@ -64,72 +126,81 @@ hl.window_rule({match = {class = ".*" }, suppress_event = "maximize"})
 hl.window_rule({match = {class = "^dev\\.warp\\.Warp$" }, tile = true})
 
 -- Picture-in-Picture
-hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, float = true})
-hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, keep_aspect_ratio = true})
-hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, move = {"(monitor_w*0.73)", "(monitor_h*0.72)"} })
-hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, size = {"(monitor_w*0.25)", "(monitor_h*0.25)"} })
-hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, float = true})
-hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, pin = true})
+hl.window_rule({ match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, float = true })
+hl.window_rule({ match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, keep_aspect_ratio = true })
+hl.window_rule({
+	match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
+	move = { "(monitor_w*0.73)", "(monitor_h*0.72)" },
+})
+hl.window_rule({
+	match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
+	size = { "(monitor_w*0.25)", "(monitor_h*0.25)" },
+})
+hl.window_rule({ match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, float = true })
+hl.window_rule({ match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, pin = true })
 
 -- Screen sharing
-hl.window_rule({match = {title = ".*is sharing (a window|your screen).*" }, float = true})
-hl.window_rule({match = {title = ".*is sharing (a window|your screen).*" }, pin = true})
-hl.window_rule({match = {title = ".*is sharing (a window|your screen).*" }, move = {"(monitor_w*.5-window_w*.5)", "(monitor_h-window_h-12)"} })
+hl.window_rule({ match = { title = ".*is sharing (a window|your screen).*" }, float = true })
+hl.window_rule({ match = { title = ".*is sharing (a window|your screen).*" }, pin = true })
+hl.window_rule({
+	match = { title = ".*is sharing (a window|your screen).*" },
+	move = { "(monitor_w*.5-window_w*.5)", "(monitor_h-window_h-12)" },
+})
 
 -- --- Tearing ---
-hl.window_rule({match = {title = ".*\\.exe" }, immediate = true})
-hl.window_rule({match = {title = ".*minecraft.*" }, immediate = true})
-hl.window_rule({match = {class = "^(steam_app).*" }, immediate = true})
+hl.window_rule({ match = { title = ".*\\.exe" }, immediate = true })
+hl.window_rule({ match = { title = ".*minecraft.*" }, immediate = true })
+hl.window_rule({ match = { class = "^(steam_app).*" }, immediate = true })
 
 -- No shadow for tiled windows
-hl.window_rule({match = {float = 0 }, no_shadow = true})
+hl.window_rule({ match = { float = 0 }, no_shadow = true })
 
 -- ######## Workspace rules ########
 hl.workspace_rule({ workspace = "special:special", gaps_out = 30 })
 
 -- ######## Layer rules ########
-hl.layer_rule({ match = { namespace = ".*" }, xray = true})
-hl.layer_rule({ match = { namespace = "walker" }, no_anim = true})
-hl.layer_rule({ match = { namespace = "selection" }, no_anim = true})
-hl.layer_rule({ match = { namespace = "overview" }, no_anim = true})
-hl.layer_rule({ match = { namespace = "anyrun" }, no_anim = true})
-hl.layer_rule({ match = { namespace = "indicator.*" }, no_anim = true})
-hl.layer_rule({ match = { namespace = "osk" }, no_anim = true})
-hl.layer_rule({ match = { namespace = "hyprpicker" }, no_anim = true})
+hl.layer_rule({ match = { namespace = ".*" }, xray = true })
+hl.layer_rule({ match = { namespace = "walker" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "selection" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "overview" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "anyrun" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "indicator.*" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "osk" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "hyprpicker" }, no_anim = true })
 
-hl.layer_rule({ match = { namespace = "noanim" }, no_anim = true})
-hl.layer_rule({ match = { namespace = "gtk-layer-shell" }, blur = true})
-hl.layer_rule({ match = { namespace = "gtk-layer-shell" }, ignore_alpha = 0})
-hl.layer_rule({ match = { namespace = "launcher" }, blur = true})
-hl.layer_rule({ match = { namespace = "launcher" }, ignore_alpha = 0.5})
-hl.layer_rule({ match = { namespace = "notifications" }, blur = true})
-hl.layer_rule({ match = { namespace = "notifications" }, ignore_alpha = 0.69})
-hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true}) -- wlogout
+hl.layer_rule({ match = { namespace = "noanim" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "gtk-layer-shell" }, blur = true })
+hl.layer_rule({ match = { namespace = "gtk-layer-shell" }, ignore_alpha = 0 })
+hl.layer_rule({ match = { namespace = "launcher" }, blur = true })
+hl.layer_rule({ match = { namespace = "launcher" }, ignore_alpha = 0.5 })
+hl.layer_rule({ match = { namespace = "notifications" }, blur = true })
+hl.layer_rule({ match = { namespace = "notifications" }, ignore_alpha = 0.69 })
+hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true }) -- wlogout
 
 -- ags
-hl.layer_rule({ match = { namespace = "sideleft.*" }, animation = "slide left"})
-hl.layer_rule({ match = { namespace = "sideright.*" }, animation = "slide right"})
-hl.layer_rule({ match = { namespace = "session[0-9]*" }, blur = true})
-hl.layer_rule({ match = { namespace = "bar[0-9]*" }, blur = true})
-hl.layer_rule({ match = { namespace = "bar[0-9]*" }, ignore_alpha = 0.6})
-hl.layer_rule({ match = { namespace = "barcorner.*" }, blur = true})
-hl.layer_rule({ match = { namespace = "barcorner.*" }, ignore_alpha = 0.6})
-hl.layer_rule({ match = { namespace = "dock[0-9]*" }, blur = true})
-hl.layer_rule({ match = { namespace = "dock[0-9]*" }, ignore_alpha = 0.6})
-hl.layer_rule({ match = { namespace = "indicator.*" }, blur = true})
-hl.layer_rule({ match = { namespace = "indicator.*" }, ignore_alpha = 0.6})
-hl.layer_rule({ match = { namespace = "overview[0-9]*" }, blur = true})
-hl.layer_rule({ match = { namespace = "overview[0-9]*" }, ignore_alpha = 0.6})
-hl.layer_rule({ match = { namespace = "cheatsheet[0-9]*" }, blur = true})
-hl.layer_rule({ match = { namespace = "cheatsheet[0-9]*" }, ignore_alpha = 0.6})
-hl.layer_rule({ match = { namespace = "sideright[0-9]*" }, blur = true})
-hl.layer_rule({ match = { namespace = "sideright[0-9]*" }, ignore_alpha = 0.6})
-hl.layer_rule({ match = { namespace = "sideleft[0-9]*" }, blur = true})
-hl.layer_rule({ match = { namespace = "sideleft[0-9]*" }, ignore_alpha = 0.6})
-hl.layer_rule({ match = { namespace = "indicator.*" }, blur = true})
-hl.layer_rule({ match = { namespace = "indicator.*" }, ignore_alpha = 0.6})
-hl.layer_rule({ match = { namespace = "osk[0-9]*" }, blur = true})
-hl.layer_rule({ match = { namespace = "osk[0-9]*" }, ignore_alpha = 0.6})
+hl.layer_rule({ match = { namespace = "sideleft.*" }, animation = "slide left" })
+hl.layer_rule({ match = { namespace = "sideright.*" }, animation = "slide right" })
+hl.layer_rule({ match = { namespace = "session[0-9]*" }, blur = true })
+hl.layer_rule({ match = { namespace = "bar[0-9]*" }, blur = true })
+hl.layer_rule({ match = { namespace = "bar[0-9]*" }, ignore_alpha = 0.6 })
+hl.layer_rule({ match = { namespace = "barcorner.*" }, blur = true })
+hl.layer_rule({ match = { namespace = "barcorner.*" }, ignore_alpha = 0.6 })
+hl.layer_rule({ match = { namespace = "dock[0-9]*" }, blur = true })
+hl.layer_rule({ match = { namespace = "dock[0-9]*" }, ignore_alpha = 0.6 })
+hl.layer_rule({ match = { namespace = "indicator.*" }, blur = true })
+hl.layer_rule({ match = { namespace = "indicator.*" }, ignore_alpha = 0.6 })
+hl.layer_rule({ match = { namespace = "overview[0-9]*" }, blur = true })
+hl.layer_rule({ match = { namespace = "overview[0-9]*" }, ignore_alpha = 0.6 })
+hl.layer_rule({ match = { namespace = "cheatsheet[0-9]*" }, blur = true })
+hl.layer_rule({ match = { namespace = "cheatsheet[0-9]*" }, ignore_alpha = 0.6 })
+hl.layer_rule({ match = { namespace = "sideright[0-9]*" }, blur = true })
+hl.layer_rule({ match = { namespace = "sideright[0-9]*" }, ignore_alpha = 0.6 })
+hl.layer_rule({ match = { namespace = "sideleft[0-9]*" }, blur = true })
+hl.layer_rule({ match = { namespace = "sideleft[0-9]*" }, ignore_alpha = 0.6 })
+hl.layer_rule({ match = { namespace = "indicator.*" }, blur = true })
+hl.layer_rule({ match = { namespace = "indicator.*" }, ignore_alpha = 0.6 })
+hl.layer_rule({ match = { namespace = "osk[0-9]*" }, blur = true })
+hl.layer_rule({ match = { namespace = "osk[0-9]*" }, ignore_alpha = 0.6 })
 
 -- Quickshell
 -- Quickshell: illogical-impulse
@@ -163,12 +234,12 @@ hl.layer_rule({ match = { namespace = "quickshell:sidebarLeft" }, animation = "s
 hl.layer_rule({ match = { namespace = "quickshell:verticalBar" }, animation = "slide"})
 hl.layer_rule({ match = { namespace = "quickshell:osk" }, order = -1})
 -- Quickshell: waffles
-hl.layer_rule({ match = { namespace = "quickshell:wallpaperSelector" }, animation = "slide top"})
-hl.layer_rule({ match = { namespace = "quickshell:wNotificationCenter" }, no_anim = true})
-hl.layer_rule({ match = { namespace = "quickshell:wOnScreenDisplay" }, no_anim = true})
-hl.layer_rule({ match = { namespace = "quickshell:wStartMenu" }, no_anim = true})
-hl.layer_rule({ match = { namespace = "quickshell:wTaskView" }, ignore_alpha = 0})
-hl.layer_rule({ match = { namespace = "quickshell:wTaskView" }, no_anim = true})
+hl.layer_rule({ match = { namespace = "quickshell:wallpaperSelector" }, animation = "slide top" })
+hl.layer_rule({ match = { namespace = "quickshell:wNotificationCenter" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "quickshell:wOnScreenDisplay" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "quickshell:wStartMenu" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "quickshell:wTaskView" }, ignore_alpha = 0 })
+hl.layer_rule({ match = { namespace = "quickshell:wTaskView" }, no_anim = true })
 
 -- Launchers need to be FAST
-hl.layer_rule({ match = { namespace = "gtk4-layer-shell" }, no_anim = true})
+hl.layer_rule({ match = { namespace = "gtk4-layer-shell" }, no_anim = true })
